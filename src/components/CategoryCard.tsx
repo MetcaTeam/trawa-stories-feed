@@ -1,6 +1,5 @@
 import React from 'react';
 import { FaShareAlt, FaHeart } from 'react-icons/fa';
-import { useNavigate } from 'react-router-dom';
 
 interface CategoryItem {
   id: string;
