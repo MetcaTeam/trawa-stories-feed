@@ -1,5 +1,5 @@
 import './App.css';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes } from 'react-router';
 import StoriesSection from './components/StoriesSection';
 import Home from './components/Home';
 import TestComponent from './components/TestComponent';

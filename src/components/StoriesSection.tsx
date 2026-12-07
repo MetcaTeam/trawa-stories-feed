@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Stories from "react-insta-stories";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router";
 import { motion } from "framer-motion";
 import "../styles/StoriesSection.css";
 import { supabase } from '../connection/supabaseClient';

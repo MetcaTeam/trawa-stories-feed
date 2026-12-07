@@ -1,6 +1,6 @@
 // src/components/Home.tsx
 import React, { useState, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { getCurrentMonthAndYear } from '../utils/dateUtils';
 import { useUser } from '../hooks/useUser';
 import { useCategories } from '../hooks/useCategories';
