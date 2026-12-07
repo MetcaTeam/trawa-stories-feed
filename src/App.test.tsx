@@ -1,21 +1,21 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { useParams } from 'react-router';
+import { expect, test, vi } from 'vitest';
 import App from './App';
 
-jest.mock('./connection/supabaseClient', () => ({ supabase: {} }));
+vi.mock('./connection/supabaseClient', () => ({ supabase: {} }));
 
-jest.mock('./hooks/useCategories', () => ({
+vi.mock('./hooks/useCategories', () => ({
   useCategories: () => [
     { id: '1', name: 'Local news', key: 'local-news', icon: () => null },
   ],
 }));
 
-jest.mock('./components/StoriesSection', () => {
-  const { useParams } = jest.requireActual<typeof import('react-router')>('react-router');
-
-  return function StoryRoute() {
+vi.mock('./components/StoriesSection', () => ({
+  default: function StoryRoute() {
     return useParams().categoryName ?? null;
-  };
-});
+  },
+}));
 
 test('opens the selected category from the home page', async () => {
   window.history.replaceState({}, '', '/');
